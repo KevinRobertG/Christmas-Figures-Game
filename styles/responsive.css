@@ -1,0 +1,189 @@
+@media (max-width: 900px) {
+  .game-page {
+    width: min(760px, calc(100% - 36px));
+  }
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 17px;
+  }
+  .score-card {
+    padding: 15px;
+  }
+  .stage-pine {
+    width: 145px;
+  }
+}
+@media (max-width: 700px) {
+  .game-page {
+    width: min(560px, calc(100% - 28px));
+  }
+  .game-layout {
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
+    padding-top: 22px;
+  }
+  .score-card {
+    position: static;
+  }
+  .leaderboard-list {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    min-height: 0;
+  }
+  .leaderboard-empty {
+    grid-column: 1 / -1;
+  }
+  .score-divider {
+    margin: 10px 0;
+  }
+  .profile-mini {
+    margin-top: 10px;
+  }
+  .game-stage {
+    height: clamp(315px, 72vw, 430px);
+  }
+  .game-footer {
+    padding-bottom: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .welcome-card {
+    padding: 30px 21px 25px;
+    border-radius: 19px;
+  }
+  .welcome-card > .eyebrow {
+    margin-top: 23px;
+  }
+  .welcome-copy {
+    font-size: .8rem;
+  }
+  .welcome-footer {
+    font-size: .58rem;
+    gap: 7px;
+  }
+  .account-card {
+    padding: 27px 22px 24px;
+  }
+  .account-back {
+    top: 20px;
+    left: 20px;
+  }
+  .game-header {
+    height: 65px;
+  }
+  .game-brand {
+    gap: 6px;
+    font-size: .88rem;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .header-player {
+    font-size: .67rem;
+  }
+  .header-actions {
+    gap: 5px;
+  }
+  .icon-button {
+    width: 34px;
+    height: 34px;
+  }
+  .game-intro {
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .game-intro h1 {
+    font-size: 1.55rem;
+  }
+  .eyebrow {
+    font-size: .59rem;
+  }
+  .round-label {
+    gap: 6px;
+    font-size: .65rem;
+  }
+  .hud {
+    grid-template-columns: minmax(0,1fr) auto auto;
+    gap: 11px;
+    padding: 11px 12px;
+  }
+  .hud-label {
+    font-size: .63rem;
+  }
+  .hud-label strong {
+    font-size: .66rem;
+  }
+  .stat-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .stat-icon img {
+    width: 19px;
+    height: 19px;
+  }
+  .hud-stat {
+    gap: 6px;
+  }
+  .stat-copy small {
+    font-size: .57rem;
+  }
+  .stat-copy strong {
+    font-size: .86rem;
+  }
+  .stage-topline {
+    min-height: 35px;
+    padding: 0 11px;
+    font-size: .55rem;
+  }
+  .stage-weather {
+    font-size: .6rem;
+  }
+  .game-stage {
+    height: min(116vw, 420px);
+    min-height: 300px;
+  }
+  .stage-moon {
+    top: 26px;
+    right: 16%;
+    width: 35px;
+    height: 35px;
+  }
+  .stage-pine {
+    width: 115px;
+  }
+  .stage-hint {
+    bottom: 41px;
+    max-width: calc(100% - 28px);
+    font-size: .6rem;
+  }
+  .game-controls {
+    min-height: 53px;
+  }
+  .keyboard-hint {
+    font-size: .57rem;
+  }
+  .keyboard-hint kbd {
+    min-width: 16px;
+    height: 16px;
+  }
+  .session-indicator {
+    display: none;
+  }
+  .leaderboard-list {
+    grid-template-columns: 1fr;
+  }
+  .score-card {
+    padding: 15px;
+  }
+  .game-footer {
+    font-size: .59rem;
+  }
+  .game-footer span:last-child {
+    text-align: right;
+  }
+}
+@media (max-width: 390px) {
+  #player-name {
+    display: none;
+  }
+}

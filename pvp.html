@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c32">
+    <meta name="description" content="Reta a un amigo a una partida navideña en vivo.">
+    <title>Reto PvP · Christmas Figures Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Luckiest+Guy&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/inventory.css">
+    <link rel="stylesheet" href="styles/social.css">
+    <link rel="stylesheet" href="styles/social-tools.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/cosmetics.css">
+  </head>
+  <body data-page="pvp">
+    <main class="collection-page social-page">
+      <header class="collection-header">
+        <a class="game-brand" href="game.html"><span class="brand-mark">✦</span><span>Christmas <strong>Figures</strong></span></a>
+        <nav class="collection-actions" aria-label="Navegación">
+          <a class="button button--secondary" href="friends.html">Amigos</a>
+          <a class="button button--secondary" href="chat.html">Chat</a>
+          <a class="button button--secondary" href="gift.html">Regalos</a>
+          <a class="button button--secondary" href="game.html">Volver al juego</a>
+        </nav>
+      </header>
+
+      <section class="collection-intro social-intro">
+        <p class="eyebrow">Reto amistoso</p>
+        <h1>Duelo de regalos</h1>
+        <p>Jueguen al mismo tiempo durante 60 segundos. Cada jugador decide su propia apuesta.</p>
+      </section>
+
+      <div id="pvp-lobby">
+        <form class="social-panel social-tool-form" id="pvp-challenge-form">
+          <div class="social-panel-heading">
+            <span class="social-panel-icon" aria-hidden="true">✦</span>
+            <div><h2>Retar a un amigo</h2><p>Tu amigo elegirá su propia apuesta al aceptar.</p></div>
+          </div>
+          <label for="pvp-friend">Amigo</label>
+          <select id="pvp-friend" name="friend" required><option value="">Cargando amigos…</option></select>
+          <label for="pvp-stake-kind">Tu apuesta</label>
+          <select id="pvp-stake-kind" name="kind">
+            <option value="money">Monedas</option>
+            <option value="stars">Estrellas</option>
+            <option value="character">Figura del inventario</option>
+          </select>
+          <label id="pvp-stake-value-label" for="pvp-stake-value">Cantidad de monedas</label>
+          <input id="pvp-stake-value" name="amount" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="100" required>
+          <label id="pvp-stake-item-label" for="pvp-stake-item" hidden>Figura</label>
+          <select id="pvp-stake-item" name="item" hidden></select>
+          <p class="social-status" id="pvp-form-status" role="status" aria-live="polite"></p>
+          <button class="button button--primary" id="pvp-challenge-submit" type="submit">Enviar reto</button>
+        </form>
+
+        <section class="social-panel" id="pvp-accept-panel" hidden>
+          <div class="social-panel-heading">
+            <span class="social-panel-icon" aria-hidden="true">🎁</span>
+            <div><h2>Aceptar reto</h2><p>Elige lo que vas a apostar. Se descontará al bloquear la apuesta.</p></div>
+          </div>
+          <label for="pvp-accept-kind">Tu apuesta</label>
+          <select id="pvp-accept-kind">
+            <option value="money">Monedas</option>
+            <option value="stars">Estrellas</option>
+            <option value="character">Figura del inventario</option>
+          </select>
+          <label id="pvp-accept-value-label" for="pvp-accept-value">Cantidad de monedas</label>
+          <input id="pvp-accept-value" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="100">
+          <label id="pvp-accept-item-label" for="pvp-accept-item" hidden>Figura</label>
+          <select id="pvp-accept-item" hidden></select>
+          <p class="social-status" id="pvp-accept-status" role="status" aria-live="polite"></p>
+          <div class="social-card-actions">
+            <button class="button button--primary" id="pvp-accept-submit" type="button">Aceptar y elegir apuesta</button>
+            <button class="button button--secondary" id="pvp-accept-cancel" type="button">Volver</button>
+          </div>
+        </section>
+
+        <section class="social-panel">
+          <div class="social-panel-heading"><span class="social-panel-icon" aria-hidden="true">✉</span><div><h2>Retos y solicitudes</h2><p>Los retos pendientes se conservan hasta que respondas.</p></div></div>
+          <div class="social-feed" id="pvp-challenges" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section class="social-panel pvp-match" id="pvp-match" hidden>
+        <div class="social-panel-heading"><span class="social-panel-icon" aria-hidden="true">❄</span><div><h2 id="pvp-match-title">Partida PvP</h2><p id="pvp-match-status" role="status" aria-live="polite">Conectando…</p></div></div>
+        <div class="pvp-scoreboard">
+          <article><span>Tu puntuación</span><strong id="pvp-own-score">0</strong></article>
+          <article><span>Tu amigo</span><strong id="pvp-opponent-score">—</strong></article>
+          <article><span>Tiempo</span><strong id="pvp-time-left">60</strong></article>
+        </div>
+        <div class="pvp-arena" id="pvp-arena" aria-label="Toca los regalos para sumar puntos"></div>
+        <p class="pvp-result" id="pvp-result" role="status" aria-live="polite"></p>
+        <div class="social-card-actions">
+          <button class="button button--primary" id="pvp-lock-stake" type="button" hidden>Bloquear mi apuesta</button>
+          <button class="button button--secondary" id="pvp-cancel-match" type="button" hidden>Cancelar / devolver mi apuesta</button>
+          <a class="button button--secondary" href="pvp.html">Volver a los retos</a>
+        </div>
+      </section>
+      <p class="social-notice">Modo cliente-only: los resultados y saldos pueden falsificarse desde el navegador. No apuestes nada que no puedas perder.</p>
+    </main>
+    <script type="module" src="scripts/pages/main.js"></script>
+  </body>
+</html>

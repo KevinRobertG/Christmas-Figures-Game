@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c32">
+    <meta name="description" content="Atrapa regalos, descubre figuras y suma estrellas.">
+    <title>La noche de los regalos · Christmas Figures Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Luckiest+Guy&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/game.css">
+    <link rel="stylesheet" href="styles/snow.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/cosmetics.css">
+  </head>
+  <body data-page="game">
+    <main class="game-page">
+      <header class="game-header">
+        <a class="game-brand" href="game.html" aria-label="Christmas Figures Game">
+          <span class="brand-mark">✦</span>
+          <span>Christmas <strong>Figures</strong></span>
+        </a>
+        <div class="header-player"><span class="online-dot"></span><span id="player-name">Invitado</span></div>
+        <div class="header-actions">
+          <a class="icon-button" href="inventory.html" aria-label="Abrir inventario" title="Mi colección">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 12H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3M4 12h16"/></svg>
+          </a>
+          <button class="icon-button" id="sound-button" type="button" aria-label="Activar o silenciar sonidos" title="Sonido (S)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path class="sound-wave" d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>
+          </button>
+          <button class="icon-button" id="menu-button" type="button" aria-label="Abrir menú" title="Menú (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="game-layout">
+        <section class="play-column">
+          <div class="game-intro">
+            <div>
+              <p class="eyebrow">La noche de los regalos</p>
+              <h1>¡Que comience la magia!</h1>
+            </div>
+            <p class="round-label"><span class="round-dot"></span> Ronda <strong id="round-number">1</strong><span class="shield-status" id="shield-status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><strong id="shield-value">0</strong></span></p>
+          </div>
+
+          <section class="hud" aria-label="Estado de la partida">
+            <div class="hud-health">
+              <div class="hud-label"><span class="health-label"><img src="assets/ui/heart.png" alt="">Corazones</span><strong id="health-value">100 / 100</strong></div>
+              <div class="health-track"><span id="health-bar"></span></div>
+            </div>
+            <div class="hud-stat">
+              <span class="stat-icon stat-icon--star"><img src="assets/items/star.png" alt=""></span>
+              <span class="stat-copy"><small>Estrellas</small><strong id="star-value">0</strong></span>
+            </div>
+            <div class="hud-stat">
+              <span class="stat-icon stat-icon--money"><img src="assets/items/money.png" alt=""></span>
+              <span class="stat-copy"><small>Monedas</small><strong id="money-value">0</strong></span>
+            </div>
+          </section>
+
+          <section class="game-stage-wrap" aria-label="Zona de juego">
+            <div class="stage-topline"><span>ATRAPA LOS REGALOS</span><span class="stage-weather"><img src="assets/decoration/snowflake.png" alt=""> Noche nevada</span></div>
+            <div class="game-stage" id="game-stage">
+              <div class="stage-sky" aria-hidden="true"></div>
+              <div class="stage-moon" aria-hidden="true"></div>
+              <img class="stage-pine stage-pine--left" src="assets/decoration/pine.png" alt="" aria-hidden="true">
+              <img class="stage-pine stage-pine--right" src="assets/decoration/pine.png" alt="" aria-hidden="true">
+              <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+              <div class="falling-layer" id="falling-layer"></div>
+              <div class="stage-ground" aria-hidden="true"></div>
+              <div class="stage-hint" id="stage-hint">Toca un regalo para descubrir la sorpresa</div>
+              <div class="pause-curtain" id="pause-curtain" hidden>
+                <div class="pause-card"><span class="pause-icon">Ⅱ</span><h2>Partida en pausa</h2><p>Los regalos esperan por ti.</p><button class="button button--primary" id="resume-button" type="button">Seguir jugando</button></div>
+              </div>
+            </div>
+          </section>
+          <div class="game-controls">
+            <button class="button button--secondary" id="pause-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zm5 0h3v14h-3z"/></svg><span>Pausar</span><kbd>P</kbd>
+            </button>
+            <p class="keyboard-hint"><kbd>M</kbd> menú <span>·</span> <kbd>S</kbd> sonido <span>·</span> toca los regalos</p>
+            <span class="session-indicator"><i></i> En partida</span>
+          </div>
+        </section>
+
+        <aside class="score-card" aria-label="Clasificación global">
+          <div class="score-card-head">
+            <div class="score-title-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.9L12 3Z"/></svg></div>
+            <div><p class="eyebrow">Los mejores</p><h2>Clasificación</h2></div>
+          </div>
+          <p class="leaderboard-caption">En tiempo real · más de 100 estrellas</p>
+          <ol class="leaderboard-list" id="leaderboard-list"><li class="leaderboard-empty">Aún no hay jugadores en la tabla. ¡Sé el primero!</li></ol>
+          <div class="leaderboard-footer"><span class="leaderboard-status" id="leaderboard-status">Conectando con la clasificación global…</span><button class="text-button" id="refresh-leaderboard" type="button" aria-label="Actualizar clasificación">↻</button></div>
+          <div class="score-divider"></div>
+          <div class="tip-card"><span class="tip-sparkle">✧</span><p><strong id="tip-title">Consejo inteligente</strong><br><span id="tip-message">Los regalos nevados pueden darte figuras épicas o legendarias.</span></p></div>
+          <div class="profile-mini"><span class="profile-avatar" id="profile-avatar">✦</span><span><small>Tu aventura</small><strong class="profile-name-line"><span id="profile-name">Invitado</span></strong></span><a href="username.html" id="change-name" aria-label="Cambiar nombre">↗</a></div>
+        </aside>
+      </div>
+      <footer class="game-footer"><span>Christmas Figures Game</span><span>Una aventura acogedora para estas fiestas <i>✦</i></span></footer>
+    </main>
+
+    <div class="modal-backdrop" id="game-modal" hidden>
+      <section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="modal-close" type="button" aria-label="Cerrar">×</button>
+        <div class="modal-content" id="modal-content"></div>
+      </section>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="scripts/pages/main.js"></script>
+  </body>
+</html>

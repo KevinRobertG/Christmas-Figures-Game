@@ -1,0 +1,23 @@
+import { setupUsernameForm } from "../account/username-form.js";
+import { startGame } from "../game/game-controller.js";
+import { setupInventoryPage } from "../ui/inventory.js";
+import { setupShopPage } from "../ui/shop.js";
+import { setupAddFriendsPage } from "../ui/agg.js";
+import { setupFriendsPage } from "../ui/friends.js";
+import { setupProfilePage } from "../ui/profile.js";
+import { setupWelcomePage } from "./welcome.js";
+import { applyPlayerCosmetic } from "../core/appearance.js";
+
+const page = document.body.dataset.page;
+applyPlayerCosmetic();
+if (page === "welcome") setupWelcomePage();
+if (page === "username") setupUsernameForm();
+if (page === "game") startGame();
+if (page === "inventory") setupInventoryPage();
+if (page === "shop") setupShopPage();
+if (page === "profile") setupProfilePage();
+if (page === "add-friends") setupAddFriendsPage();
+if (page === "friends") setupFriendsPage();
+if (page === "gift") void import("../ui/gift.js").then(({ setupGiftPage }) => setupGiftPage());
+if (page === "chat") void import("../ui/chat.js").then(({ setupChatPage }) => setupChatPage());
+if (page === "pvp") void import("../ui/pvp.js").then(({ setupPvpPage }) => setupPvpPage());

@@ -1,0 +1,570 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function hasRole(role) {
+      return isAuthenticated() && request.auth.token.appRole == role;
+    }
+
+    function isSupport() {
+      return hasRole('support') || hasRole('admin');
+    }
+
+    function isModerator() {
+      return hasRole('moderator') || hasRole('admin');
+    }
+
+    function isSecurityStaff() {
+      return hasRole('security') || hasRole('admin');
+    }
+
+    function friendshipIdFor(firstUid, secondUid) {
+      return firstUid < secondUid
+        ? firstUid + '__' + secondUid
+        : secondUid + '__' + firstUid;
+    }
+
+    function areAcceptedFriends(firstUid, secondUid) {
+      let friendshipPath = /databases/$(database)/documents/friendships/$(friendshipIdFor(firstUid, secondUid));
+      return firstUid != secondUid
+        && exists(friendshipPath)
+        && get(friendshipPath).data.status == 'accepted';
+    }
+
+    function isChatMember(chatId) {
+      let chatPath = /databases/$(database)/documents/chats/$(chatId);
+      return isAuthenticated()
+        && exists(chatPath)
+        && get(chatPath).data.members is list
+        && get(chatPath).data.members.size() == 2
+        && get(chatPath).data.members.hasAny([request.auth.uid])
+        && areAcceptedFriends(
+          get(chatPath).data.members[0],
+          get(chatPath).data.members[1]
+        );
+    }
+
+    function validStake(stake) {
+      return stake is map
+        && ((stake.keys().hasOnly(['kind', 'amount'])
+            && stake.keys().hasAll(['kind', 'amount'])
+            && stake.kind in ['stars', 'money']
+            && stake.amount is string
+            && stake.amount.matches('^[1-9][0-9]{0,99}$'))
+          || (stake.keys().hasOnly(['kind', 'itemId'])
+            && stake.keys().hasAll(['kind', 'itemId'])
+            && stake.kind == 'character'
+            && stake.itemId in ['gingerbread', 'snowman', 'santa', 'nutcracker', 'mrs-claus']));
+    }
+
+    function validPlayerProfile(playerId) {
+      let profile = request.resource.data;
+      return profile.keys().hasOnly([
+          'id', 'ownerId', 'name', 'searchName', 'description', 'stars', 'money', 'health', 'round', 'inventory',
+          'cosmetics', 'activeCosmetic', 'shieldCharges', 'updatedAt'
+        ])
+        && profile.keys().hasAll([
+          'id', 'ownerId', 'name', 'searchName', 'description', 'stars', 'money', 'health', 'round', 'inventory',
+          'cosmetics', 'activeCosmetic', 'shieldCharges', 'updatedAt'
+        ])
+        && profile.id == playerId
+        && profile.ownerId == request.auth.uid
+        && profile.name is string
+        && profile.name.size() >= 2
+        && profile.name.size() <= 18
+        && profile.searchName is string
+        && profile.searchName.size() >= 2
+        && profile.searchName.size() <= 18
+        && profile.description is string
+        && profile.description.size() <= 280
+        && profile.stars is string
+        && profile.stars.matches('^[0-9]{1,100}$')
+        && profile.money is string
+        && profile.money.matches('^[0-9]{1,100}$')
+        && profile.health is int
+        && profile.health >= 1
+        && profile.health <= 100
+        && profile.round is int
+        && profile.round >= 1
+        && profile.round <= 9007199254740991
+        && profile.inventory is list
+        && profile.inventory.size() <= 5
+        && profile.inventory.hasOnly(['gingerbread', 'snowman', 'santa', 'nutcracker', 'mrs-claus'])
+        && profile.cosmetics is list
+        && profile.cosmetics.size() <= 3
+        && profile.cosmetics.hasOnly(['candy-cane', 'frosted-pine', 'golden-star'])
+        && profile.activeCosmetic is string
+        && (profile.activeCosmetic == 'classic'
+          || profile.cosmetics.hasAny([profile.activeCosmetic]))
+        && profile.shieldCharges is int
+        && profile.shieldCharges >= 0
+        && profile.shieldCharges <= 5
+        && profile.updatedAt == request.time;
+    }
+
+    match /players/{playerId} {
+      allow get: if isAuthenticated()
+        && (playerId == request.auth.uid || resource.data.ownerId == request.auth.uid);
+      allow list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && playerId == request.auth.uid
+        && validPlayerProfile(playerId);
+      allow update: if isAuthenticated()
+        && playerId == request.auth.uid
+        && resource.data.ownerId == request.auth.uid
+        && validPlayerProfile(playerId);
+      allow delete: if isAuthenticated()
+        && (playerId == request.auth.uid || resource.data.ownerId == request.auth.uid);
+    }
+
+    match /publicProfiles/{playerId} {
+      function validPublicProfile() {
+        let profile = request.resource.data;
+        let player = getAfter(/databases/$(database)/documents/players/$(playerId)).data;
+        return profile.keys().hasOnly([
+            'id', 'ownerId', 'name', 'searchName', 'description',
+            'stars', 'round', 'collectionCount', 'updatedAt'
+          ])
+          && profile.keys().hasAll([
+            'id', 'ownerId', 'name', 'searchName', 'description',
+            'stars', 'round', 'collectionCount', 'updatedAt'
+          ])
+          && profile.id == playerId
+          && profile.ownerId == request.auth.uid
+          && profile.name is string
+          && profile.name.size() >= 2
+          && profile.name.size() <= 18
+          && profile.searchName is string
+          && profile.searchName.size() >= 2
+          && profile.searchName.size() <= 18
+          && profile.description is string
+          && profile.description.size() <= 280
+          && profile.stars is string
+          && profile.stars.matches('^[0-9]{1,100}$')
+          && profile.round is int
+          && profile.round >= 1
+          && profile.round <= 9007199254740991
+          && profile.collectionCount is int
+          && profile.collectionCount >= 0
+          && profile.collectionCount <= 5
+          && profile.updatedAt == request.time
+          && player.id == playerId
+          && player.ownerId == request.auth.uid
+          && profile.name == player.name
+          && profile.searchName == player.searchName
+          && profile.description == player.description
+          && profile.stars == player.stars
+          && profile.round == player.round
+          && profile.collectionCount == player.inventory.size();
+      }
+
+      allow get, list: if isAuthenticated();
+      allow create: if isAuthenticated()
+        && playerId == request.auth.uid
+        && validPublicProfile();
+      allow update: if isAuthenticated()
+        && playerId == request.auth.uid
+        && resource.data.ownerId == request.auth.uid
+        && validPublicProfile();
+      allow delete: if isAuthenticated()
+        && playerId == request.auth.uid
+        && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /friendships/{friendshipId} {
+      allow get: if isAuthenticated()
+        && (!exists(/databases/$(database)/documents/friendships/$(friendshipId))
+          || resource.data.senderUid == request.auth.uid
+          || resource.data.recipientUid == request.auth.uid);
+      allow list: if isAuthenticated()
+        && (resource.data.senderUid == request.auth.uid
+          || resource.data.recipientUid == request.auth.uid);
+      allow create: if isAuthenticated()
+        && request.resource.data.keys().hasOnly([
+          'memberUids', 'senderUid', 'recipientUid', 'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'memberUids', 'senderUid', 'recipientUid', 'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.senderUid == request.auth.uid
+        && request.resource.data.recipientUid is string
+        && request.resource.data.recipientUid.size() >= 1
+        && request.resource.data.recipientUid.size() <= 128
+        && request.resource.data.recipientUid != request.auth.uid
+        && request.resource.data.memberUids is list
+        && request.resource.data.memberUids.size() == 2
+        && request.resource.data.memberUids.hasAll([
+          request.resource.data.senderUid, request.resource.data.recipientUid
+        ])
+        && request.resource.data.memberUids.hasOnly([
+          request.resource.data.senderUid, request.resource.data.recipientUid
+        ])
+        && request.resource.data.memberUids[0] < request.resource.data.memberUids[1]
+        && friendshipId == request.resource.data.memberUids[0] + '__'
+          + request.resource.data.memberUids[1]
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && exists(/databases/$(database)/documents/publicProfiles/$(request.resource.data.senderUid))
+        && exists(/databases/$(database)/documents/publicProfiles/$(request.resource.data.recipientUid));
+      allow update: if isAuthenticated()
+        && resource.data.recipientUid == request.auth.uid
+        && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status == 'accepted'
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAuthenticated()
+        && (resource.data.senderUid == request.auth.uid
+          || resource.data.recipientUid == request.auth.uid);
+    }
+
+    match /presence/{playerId} {
+      allow get: if isAuthenticated()
+        && (playerId == request.auth.uid || areAcceptedFriends(playerId, request.auth.uid));
+      allow list: if false;
+      allow create, update: if isAuthenticated()
+        && playerId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'status', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['uid', 'status', 'updatedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status in ['online', 'offline']
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAuthenticated() && playerId == request.auth.uid;
+    }
+
+    match /chats/{chatId} {
+      allow get: if isChatMember(chatId);
+      allow list: if isAuthenticated()
+        && resource.data.members is list
+        && resource.data.members.hasAny([request.auth.uid])
+        && areAcceptedFriends(resource.data.members[0], resource.data.members[1]);
+      allow create: if isAuthenticated()
+        && request.resource.data.keys().hasOnly(['members', 'createdAt'])
+        && request.resource.data.keys().hasAll(['members', 'createdAt'])
+        && request.resource.data.members is list
+        && request.resource.data.members.size() == 2
+        && request.resource.data.members.hasAny([request.auth.uid])
+        && request.resource.data.members[0] < request.resource.data.members[1]
+        && chatId == request.resource.data.members[0] + '__'
+          + request.resource.data.members[1]
+        && areAcceptedFriends(
+          request.resource.data.members[0],
+          request.resource.data.members[1]
+        )
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+
+      match /messages/{messageId} {
+        allow get, list: if isChatMember(chatId);
+        allow create: if isChatMember(chatId)
+          && request.resource.data.keys().hasOnly(['senderUid', 'text', 'createdAt'])
+          && request.resource.data.keys().hasAll(['senderUid', 'text', 'createdAt'])
+          && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 1
+          && request.resource.data.text.size() <= 1000
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+
+      match /typing/{playerId} {
+        allow get: if isChatMember(chatId);
+        allow list: if false;
+        allow create, update: if isChatMember(chatId)
+          && playerId == request.auth.uid
+          && request.resource.data.keys().hasOnly(['uid', 'isTyping', 'updatedAt'])
+          && request.resource.data.keys().hasAll(['uid', 'isTyping', 'updatedAt'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.isTyping is bool
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if isChatMember(chatId) && playerId == request.auth.uid;
+      }
+    }
+
+    match /gifts/{giftId} {
+      function validGift() {
+        let gift = request.resource.data;
+        return gift.keys().hasOnly([
+            'senderUid', 'recipientUid', 'kind', 'amount', 'itemId',
+            'status', 'createdAt', 'updatedAt'
+          ])
+          && gift.keys().hasAll([
+            'senderUid', 'recipientUid', 'kind', 'status', 'createdAt', 'updatedAt'
+          ])
+          && gift.senderUid == request.auth.uid
+          && gift.recipientUid is string
+          && gift.recipientUid != request.auth.uid
+          && areAcceptedFriends(gift.senderUid, gift.recipientUid)
+          && gift.status == 'pending'
+          && gift.createdAt == request.time
+          && gift.updatedAt == request.time
+          && ((gift.kind in ['stars', 'money']
+              && gift.amount is string
+              && gift.amount.matches('^[1-9][0-9]{0,99}$')
+              && !('itemId' in gift))
+            || (gift.kind == 'character'
+              && gift.itemId in ['gingerbread', 'snowman', 'santa', 'nutcracker', 'mrs-claus']
+              && !('amount' in gift)));
+      }
+
+      allow get, list: if isAuthenticated()
+        && (resource.data.senderUid == request.auth.uid
+          || resource.data.recipientUid == request.auth.uid);
+      allow create: if isAuthenticated() && validGift();
+      allow update: if isAuthenticated()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'updatedAt', 'claimedAt'])
+        && request.resource.data.updatedAt == request.time
+        && ((resource.data.recipientUid == request.auth.uid
+            && resource.data.status == 'pending'
+            && request.resource.data.status in ['claimed', 'declined']
+            && (request.resource.data.status != 'claimed'
+              || request.resource.data.claimedAt == request.time))
+          || (resource.data.senderUid == request.auth.uid
+            && resource.data.status == 'declined'
+            && request.resource.data.status == 'refunded'
+            && !('claimedAt' in request.resource.data)));
+      allow delete: if false;
+    }
+
+    match /pvpChallenges/{challengeId} {
+      function isChallengeMember() {
+        return isAuthenticated() && resource.data.members.hasAny([request.auth.uid]);
+      }
+
+      function hasBothEscrows() {
+        return exists(/databases/$(database)/documents/pvpChallenges/$(challengeId)/escrows/$(resource.data.members[0]))
+          && exists(/databases/$(database)/documents/pvpChallenges/$(challengeId)/escrows/$(resource.data.members[1]));
+      }
+
+      function matchTimedOut() {
+        let firstEscrow = get(/databases/$(database)/documents/pvpChallenges/$(challengeId)/escrows/$(resource.data.members[0])).data;
+        let secondEscrow = get(/databases/$(database)/documents/pvpChallenges/$(challengeId)/escrows/$(resource.data.members[1])).data;
+        return request.time > firstEscrow.createdAt + duration.value(105, 's')
+          && request.time > secondEscrow.createdAt + duration.value(105, 's');
+      }
+
+      function bothScoresFinished() {
+        let firstScorePath = /databases/$(database)/documents/pvpChallenges/$(challengeId)/scores/$(resource.data.members[0]);
+        let secondScorePath = /databases/$(database)/documents/pvpChallenges/$(challengeId)/scores/$(resource.data.members[1]);
+        return exists(firstScorePath)
+          && exists(secondScorePath)
+          && get(firstScorePath).data.finished == true
+          && get(secondScorePath).data.finished == true;
+      }
+
+      allow get, list: if isChallengeMember();
+      allow create: if isAuthenticated()
+        && request.resource.data.keys().hasOnly([
+          'challengerUid', 'opponentUid', 'members', 'challengerStake',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'challengerUid', 'opponentUid', 'members', 'challengerStake',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.challengerUid == request.auth.uid
+        && request.resource.data.opponentUid is string
+        && request.resource.data.opponentUid != request.auth.uid
+        && request.resource.data.members is list
+        && request.resource.data.members.size() == 2
+        && request.resource.data.members.hasAll([
+          request.resource.data.challengerUid, request.resource.data.opponentUid
+        ])
+        && request.resource.data.members[0] < request.resource.data.members[1]
+        && validStake(request.resource.data.challengerStake)
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && areAcceptedFriends(
+          request.resource.data.challengerUid,
+          request.resource.data.opponentUid
+        );
+      allow update: if isAuthenticated()
+        && isChallengeMember()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['opponentStake', 'status', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && ((resource.data.status == 'pending'
+            && request.resource.data.status == 'accepted'
+            && resource.data.opponentUid == request.auth.uid
+            && validStake(request.resource.data.opponentStake))
+          || (resource.data.status == 'pending'
+            && request.resource.data.status == 'declined'
+            && resource.data.opponentUid == request.auth.uid)
+          || (resource.data.status in ['pending', 'accepted']
+            && request.resource.data.status == 'cancelled'
+            && (!hasBothEscrows() || (!bothScoresFinished() && matchTimedOut())))
+          || (resource.data.status == 'accepted'
+            && request.resource.data.status == 'completed'
+            && exists(/databases/$(database)/documents/pvpChallenges/$(challengeId)/settlements/$(resource.data.members[0]))
+            && exists(/databases/$(database)/documents/pvpChallenges/$(challengeId)/settlements/$(resource.data.members[1]))));
+      allow delete: if false;
+
+      match /escrows/{playerId} {
+        function parentHasPlayer() {
+          let challenge = get(/databases/$(database)/documents/pvpChallenges/$(challengeId)).data;
+          return challenge.members.hasAny([request.auth.uid])
+            && challenge.members.hasAny([playerId])
+            && challenge.status == 'accepted';
+        }
+
+        allow get, list: if isAuthenticated()
+          && get(/databases/$(database)/documents/pvpChallenges/$(challengeId))
+            .data.members.hasAny([request.auth.uid]);
+        allow create: if isAuthenticated()
+          && playerId == request.auth.uid
+          && parentHasPlayer()
+          && request.resource.data.keys().hasOnly(['uid', 'stake', 'status', 'createdAt'])
+          && request.resource.data.keys().hasAll(['uid', 'stake', 'status', 'createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && validStake(request.resource.data.stake)
+          && request.resource.data.status == 'locked'
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+
+      match /scores/{playerId} {
+        function canSubmitScore() {
+          return isAuthenticated()
+            && playerId == request.auth.uid
+            && get(/databases/$(database)/documents/pvpChallenges/$(challengeId))
+              .data.members.hasAny([request.auth.uid])
+            && exists(/databases/$(database)/documents/pvpChallenges/$(challengeId)/escrows/$(request.auth.uid));
+        }
+
+        allow get, list: if isAuthenticated()
+          && get(/databases/$(database)/documents/pvpChallenges/$(challengeId))
+            .data.members.hasAny([request.auth.uid]);
+        allow create: if canSubmitScore()
+          && request.resource.data.keys().hasOnly(['uid', 'score', 'finished', 'updatedAt'])
+          && request.resource.data.keys().hasAll(['uid', 'score', 'finished', 'updatedAt'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.score is int
+          && request.resource.data.score >= 0
+          && request.resource.data.score <= 10000
+          && request.resource.data.finished is bool
+          && request.resource.data.updatedAt == request.time;
+        allow update: if canSubmitScore()
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['score', 'finished', 'updatedAt'])
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.score is int
+          && request.resource.data.score >= 0
+          && request.resource.data.score <= 10000
+          && request.resource.data.finished is bool
+          && (resource.data.finished != true || request.resource.data.finished == true)
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if false;
+      }
+
+      match /settlements/{playerId} {
+        function validSettlement() {
+          let challenge = get(/databases/$(database)/documents/pvpChallenges/$(challengeId)).data;
+          let firstScore = get(/databases/$(database)/documents/pvpChallenges/$(challengeId)/scores/$(challenge.members[0])).data;
+          let secondScore = get(/databases/$(database)/documents/pvpChallenges/$(challengeId)/scores/$(challenge.members[1])).data;
+          let expectedOutcome = firstScore.score == secondScore.score
+            ? 'tie'
+            : ((firstScore.score > secondScore.score) == (request.auth.uid == challenge.members[0])
+              ? 'winner'
+              : 'loser');
+          return playerId == request.auth.uid
+            && challenge.members.hasAny([request.auth.uid])
+            && challenge.status == 'accepted'
+            && firstScore.finished == true
+            && secondScore.finished == true
+            && request.resource.data.keys().hasOnly(['uid', 'outcome', 'updatedAt'])
+            && request.resource.data.keys().hasAll(['uid', 'outcome', 'updatedAt'])
+            && request.resource.data.uid == request.auth.uid
+            && request.resource.data.outcome == expectedOutcome
+            && request.resource.data.updatedAt == request.time;
+        }
+
+        function validRefundSettlement() {
+          let challenge = get(/databases/$(database)/documents/pvpChallenges/$(challengeId)).data;
+          let escrowPath = /databases/$(database)/documents/pvpChallenges/$(challengeId)/escrows/$(request.auth.uid);
+          return playerId == request.auth.uid
+            && challenge.members.hasAny([request.auth.uid])
+            && challenge.status in ['cancelled', 'declined']
+            && exists(escrowPath)
+            && request.resource.data.keys().hasOnly(['uid', 'outcome', 'updatedAt'])
+            && request.resource.data.keys().hasAll(['uid', 'outcome', 'updatedAt'])
+            && request.resource.data.uid == request.auth.uid
+            && request.resource.data.outcome == 'refunded'
+            && request.resource.data.updatedAt == request.time;
+        }
+
+        allow get, list: if isAuthenticated()
+          && get(/databases/$(database)/documents/pvpChallenges/$(challengeId))
+            .data.members.hasAny([request.auth.uid]);
+        allow create: if isAuthenticated()
+          && (validSettlement() || validRefundSettlement());
+        allow update, delete: if false;
+      }
+    }
+
+    match /gameSessions/{userId} {
+      allow get: if isAuthenticated() && userId == request.auth.uid;
+      allow delete: if isAuthenticated()
+        && userId == request.auth.uid
+        && resource.data.ownerId == request.auth.uid;
+      allow list, create, update: if false;
+    }
+
+    match /supportRequests/{requestId} {
+      allow create: if isAuthenticated()
+        && request.resource.data.keys().hasOnly(['ownerId', 'message', 'status', 'createdAt'])
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 5
+        && request.resource.data.message.size() <= 1500
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time;
+      allow get, list: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || isSupport());
+      allow update: if isSupport()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'assignedTo', 'response', 'updatedAt'])
+        && request.resource.data.status in ['open', 'in-progress', 'resolved']
+        && request.resource.data.assignedTo == request.auth.uid
+        && request.resource.data.updatedAt == request.time
+        && (!('response' in request.resource.data)
+          || (request.resource.data.response is string && request.resource.data.response.size() <= 2000));
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /playerReports/{reportId} {
+      allow create: if isAuthenticated()
+        && request.resource.data.keys().hasOnly(['reporterUid', 'targetUid', 'reason', 'status', 'createdAt'])
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.targetUid is string
+        && request.resource.data.targetUid != request.auth.uid
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() >= 5
+        && request.resource.data.reason.size() <= 1000
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time;
+      allow get, list: if isAuthenticated()
+        && (resource.data.reporterUid == request.auth.uid || isModerator());
+      allow update: if isModerator()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'resolution'])
+        && request.resource.data.status in ['open', 'reviewing', 'resolved', 'dismissed']
+        && (!('resolution' in request.resource.data)
+          || (request.resource.data.resolution is string && request.resource.data.resolution.size() <= 1000));
+      allow delete: if isAuthenticated() && resource.data.reporterUid == request.auth.uid;
+    }
+
+    match /roleAuditLogs/{entryId} {
+      allow get, list: if isSecurityStaff();
+      allow create, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,23 @@
+:root {
+  color-scheme: light;
+  --forest: #183c32;
+  --forest-deep: #102e27;
+  --forest-soft: #315b4e;
+  --cranberry: #a94c4c;
+  --cranberry-dark: #843d3e;
+  --candy-red: #c94d52;
+  --gold: #c99b56;
+  --gold-light: #ead4a6;
+  --pine-light: #e7efe6;
+  --snow-white: #fffefa;
+  --cream: #fbf8f0;
+  --paper: #fffdf8;
+  --ink: #263b34;
+  --muted: #7d8981;
+  --line: #e8e4d8;
+  --shadow: 0 24px 70px rgba(27, 55, 45, .13);
+  --serif: "Fredoka", "Trebuchet MS", sans-serif;
+  --sans: "Fredoka", "Trebuchet MS", sans-serif;
+  --display-font: "Mountains of Christmas", Georgia, serif;
+  --button-font: "Luckiest Guy", "Trebuchet MS", sans-serif;
+}

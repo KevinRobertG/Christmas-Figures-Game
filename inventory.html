@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c32">
+    <meta name="description" content="Mira las figuras navideñas que has encontrado.">
+    <title>Mi colección · Christmas Figures Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Luckiest+Guy&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/inventory.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/cosmetics.css">
+  </head>
+  <body data-page="inventory">
+    <main class="collection-page">
+      <header class="collection-header">
+        <a class="game-brand" href="game.html">
+          <span class="brand-mark">✦</span>
+          <span>Christmas <strong>Figures</strong></span>
+        </a>
+        <nav class="collection-actions" aria-label="Navegación">
+          <a class="button button--secondary" href="shop.html"><span>Visitar tienda</span></a>
+          <a class="button button--secondary" href="game.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+            <span>Volver a jugar</span>
+          </a>
+        </nav>
+      </header>
+      <section class="collection-intro">
+        <p class="eyebrow">Tus hallazgos de invierno</p>
+        <h1>Mi colección</h1>
+        <p>Las figuras buenas que descubras en tus regalos se guardarán aquí.</p>
+        <div class="collection-count">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.9L12 3Z"/></svg>
+          <strong id="collection-count">0</strong><span>figuras encontradas</span>
+        </div>
+      </section>
+      <section class="collection-grid" id="collection-grid" aria-live="polite"></section>
+      <div class="collection-snow" aria-hidden="true"><span>✧</span><span>❄</span><span>✦</span><span>❄</span></div>
+    </main>
+    <script type="module" src="scripts/pages/main.js"></script>
+  </body>
+</html>

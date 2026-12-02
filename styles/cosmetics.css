@@ -1,0 +1,45 @@
+body[data-cosmetic="candy-cane"] {
+  --cranberry: #bd343e;
+  --cranberry-dark: #8c252e;
+  --gold: #d7a148;
+}
+body[data-cosmetic="frosted-pine"] {
+  --forest: #164b3a;
+  --forest-deep: #103629;
+  --forest-soft: #37735c;
+  --gold: #a4c7b2;
+}
+body[data-cosmetic="golden-star"] {
+  --forest: #514020;
+  --forest-deep: #392b16;
+  --forest-soft: #806c3b;
+  --gold: #d0a23f;
+}
+body[data-page="game"][data-cosmetic="candy-cane"],
+body[data-page="shop"][data-cosmetic="candy-cane"],
+body[data-page="inventory"][data-cosmetic="candy-cane"],
+body[data-page="profile"][data-cosmetic="candy-cane"],
+body[data-page="add-friends"][data-cosmetic="candy-cane"],
+body[data-page="friends"][data-cosmetic="candy-cane"] {
+  background-image:
+    radial-gradient(ellipse at 5% 8%, rgba(196, 38, 51, .21), transparent 38%),
+    radial-gradient(ellipse at 92% 84%, rgba(255, 255, 255, .96), transparent 45%),
+    linear-gradient(135deg, #fff9f7, #fff, #fae9e9);
+  background-size: 180% 180%, 180% 180%, 100% 100%;
+  animation: festive-ambient 22s ease-in-out infinite alternate;
+}
+body[data-page="welcome"] [class$="-page"]::before,
+body[data-page="username"] [class$="-page"]::before {
+  transition: filter .5s ease;
+}
+body[data-page="welcome"][data-cosmetic="candy-cane"] .welcome-page::before,
+body[data-page="username"][data-cosmetic="candy-cane"] .account-page::before {
+  filter: saturate(1.3);
+}
+body[data-page="welcome"][data-cosmetic="frosted-pine"] .welcome-page::before,
+body[data-page="username"][data-cosmetic="frosted-pine"] .account-page::before {
+  background:
+    radial-gradient(ellipse at 18% 24%, rgba(56, 125, 91, .3), transparent 38%),
+    radial-gradient(ellipse at 78% 72%, rgba(255, 255, 255, .94), transparent 40%),
+    radial-gradient(ellipse at 56% 40%, rgba(214, 235, 219, .56), transparent 55%);
+}

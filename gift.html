@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c32">
+    <meta name="description" content="Envía regalos navideños a tus amigos en Christmas Figures Game.">
+    <title>Regalos · Christmas Figures Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Luckiest+Guy&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/inventory.css">
+    <link rel="stylesheet" href="styles/social.css">
+    <link rel="stylesheet" href="styles/social-tools.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/cosmetics.css">
+  </head>
+  <body data-page="gift">
+    <main class="collection-page social-page">
+      <header class="collection-header">
+        <a class="game-brand" href="game.html"><span class="brand-mark">✦</span><span>Christmas <strong>Figures</strong></span></a>
+        <nav class="collection-actions" aria-label="Navegación">
+          <a class="button button--secondary" href="friends.html">Amigos</a>
+          <a class="button button--secondary" href="chat.html">Chat</a>
+          <a class="button button--secondary" href="pvp.html">PvP</a>
+          <a class="button button--secondary" href="game.html">Volver al juego</a>
+        </nav>
+      </header>
+
+      <section class="collection-intro social-intro">
+        <p class="eyebrow">Un detalle entre amigos</p>
+        <h1>Regalos navideños</h1>
+        <p>Comparte monedas, estrellas o una figura de tu colección.</p>
+      </section>
+
+      <form class="social-panel social-tool-form" id="gift-form">
+        <div class="social-panel-heading">
+          <span class="social-panel-icon" aria-hidden="true">🎁</span>
+          <div><h2>Preparar un regalo</h2><p>Tu amigo lo recibirá en su bandeja y podrá aceptarlo.</p></div>
+        </div>
+        <label for="gift-recipient">Amigo</label>
+        <select id="gift-recipient" name="recipient" required>
+          <option value="">Cargando amigos…</option>
+        </select>
+        <label for="gift-kind">Tipo de regalo</label>
+        <select id="gift-kind" name="kind">
+          <option value="money">Monedas</option>
+          <option value="stars">Estrellas</option>
+          <option value="character">Figura del inventario</option>
+        </select>
+        <label id="gift-amount-label" for="gift-amount">Cantidad de monedas</label>
+        <input id="gift-amount" name="amount" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="100" required>
+        <label id="gift-item-label" for="gift-item" hidden>Figura</label>
+        <select id="gift-item" name="item" hidden></select>
+        <p class="social-status" id="gift-form-status" role="status" aria-live="polite"></p>
+        <button class="button button--primary" id="gift-submit" type="submit">Enviar regalo</button>
+      </form>
+
+      <section class="social-panel">
+        <div class="social-panel-heading">
+          <span class="social-panel-icon" aria-hidden="true">✉</span>
+          <div><h2>Regalos recibidos</h2><p>Los regalos pendientes se guardan aunque no estés conectado.</p></div>
+        </div>
+        <div class="social-feed" id="gifts-received" aria-live="polite"></div>
+      </section>
+
+      <section class="social-panel">
+        <div class="social-panel-heading">
+          <span class="social-panel-icon" aria-hidden="true">❄</span>
+          <div><h2>Regalos enviados</h2><p>Los regalos rechazados se pueden recuperar.</p></div>
+        </div>
+        <div class="social-feed" id="gifts-sent" aria-live="polite"></div>
+      </section>
+
+      <p class="social-notice">Como esta versión no usa servidor de confianza, los saldos y apuestas no están protegidos contra trampas.</p>
+    </main>
+    <script type="module" src="scripts/pages/main.js"></script>
+  </body>
+</html>

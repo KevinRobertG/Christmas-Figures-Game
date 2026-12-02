@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c32">
+    <meta name="description" content="Busca jugadores y envía solicitudes para agregarlos como amigos.">
+    <title>Buscar jugadores · Christmas Figures Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Luckiest+Guy&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/inventory.css">
+    <link rel="stylesheet" href="styles/social.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/cosmetics.css">
+  </head>
+  <body data-page="add-friends">
+    <main class="collection-page social-page">
+      <header class="collection-header">
+        <a class="game-brand" href="game.html">
+          <span class="brand-mark">✦</span>
+          <span>Christmas <strong>Figures</strong></span>
+        </a>
+        <nav class="collection-actions" aria-label="Navegación">
+          <a class="button button--secondary" href="profile.html">Mi perfil</a>
+          <a class="button button--secondary" href="friends.html">Amigos y solicitudes</a>
+          <a class="button button--secondary" href="chat.html">Chat</a>
+          <a class="button button--secondary" href="gift.html">Regalos</a>
+          <a class="button button--secondary" href="pvp.html">PvP</a>
+          <a class="button button--secondary" href="game.html">Volver al juego</a>
+        </nav>
+      </header>
+
+      <section class="collection-intro social-intro">
+        <p class="eyebrow">Una comunidad de invierno</p>
+        <h1>Buscar jugadores</h1>
+        <p>Encuentra a otros jugadores por su nombre y envíales una solicitud.</p>
+      </section>
+
+      <section class="social-panel social-search-panel" aria-labelledby="search-title">
+        <div class="social-panel-heading">
+          <span class="social-panel-icon" aria-hidden="true">⌕</span>
+          <div>
+            <h2 id="search-title">Directorio de jugadores</h2>
+            <p>Los resultados muestran UID y estadísticas públicas; no mostramos correos.</p>
+          </div>
+        </div>
+        <label for="player-search">Nombre del jugador</label>
+        <input id="player-search" type="search" minlength="2" maxlength="18" autocomplete="off" placeholder="Escribe al menos 2 caracteres">
+      </section>
+
+      <p class="social-status" id="search-status" role="status" aria-live="polite"></p>
+      <section class="social-player-grid" id="player-results" aria-label="Resultados de búsqueda" aria-live="polite"></section>
+      <div class="collection-snow" aria-hidden="true"><span>✧</span><span>❄</span><span>✦</span><span>❄</span></div>
+    </main>
+    <script type="module" src="scripts/pages/main.js"></script>
+  </body>
+</html>

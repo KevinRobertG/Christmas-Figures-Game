@@ -1,0 +1,27 @@
+.snow-layer {
+  position: absolute;
+  z-index: 2;
+  inset: -20px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.snowflake {
+  position: absolute;
+  top: -35px;
+  width: var(--flake-size);
+  height: var(--flake-size);
+  object-fit: contain;
+  opacity: var(--flake-opacity);
+  animation: drift-snow var(--flake-duration) linear var(--flake-delay) infinite;
+}
+@keyframes item-fall {
+  from {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(calc(var(--fall-distance) * .5)) rotate(7deg);
+  }
+  to {
+    transform: translateY(var(--fall-distance)) rotate(-4deg);
+  }
+}

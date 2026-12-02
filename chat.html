@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c32">
+    <meta name="description" content="Habla en privado con tus amigos de Christmas Figures Game.">
+    <title>Chat · Christmas Figures Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Luckiest+Guy&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/inventory.css">
+    <link rel="stylesheet" href="styles/social.css">
+    <link rel="stylesheet" href="styles/social-tools.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/cosmetics.css">
+  </head>
+  <body data-page="chat">
+    <main class="collection-page social-page chat-page">
+      <header class="collection-header">
+        <a class="game-brand" href="game.html"><span class="brand-mark">✦</span><span>Christmas <strong>Figures</strong></span></a>
+        <nav class="collection-actions" aria-label="Navegación">
+          <a class="button button--secondary" href="friends.html">Amigos</a>
+          <a class="button button--secondary" href="gift.html">Regalos</a>
+          <a class="button button--secondary" href="pvp.html">PvP</a>
+          <a class="button button--secondary" href="game.html">Volver al juego</a>
+        </nav>
+      </header>
+
+      <section class="collection-intro social-intro">
+        <p class="eyebrow">Solo entre amigos</p>
+        <h1>Chat navideño</h1>
+        <p>Mensajes en tiempo real, presencia aproximada y un historial reciente acotado.</p>
+      </section>
+
+      <section class="chat-shell" aria-label="Conversaciones">
+        <aside class="chat-sidebar">
+          <div class="chat-sidebar-heading"><h2>Amigos</h2><span id="chat-friend-count">0</span></div>
+          <p class="social-status" id="chat-contact-status" role="status"></p>
+          <div class="chat-contact-list" id="chat-contacts"></div>
+        </aside>
+        <section class="chat-conversation">
+          <header class="chat-conversation-header" id="chat-header">
+            <span class="social-avatar" aria-hidden="true">❄</span>
+            <div><h2 id="chat-friend-name">Elige un amigo</h2><p id="chat-friend-presence">Tus conversaciones son privadas.</p></div>
+          </header>
+          <p class="chat-typing" id="chat-typing" aria-live="polite"></p>
+          <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+            <p class="social-empty">Selecciona a un amigo para empezar a conversar.</p>
+          </div>
+          <form class="chat-compose" id="chat-form">
+            <label class="sr-only" for="chat-message-input">Escribe un mensaje</label>
+            <textarea id="chat-message-input" name="message" rows="2" maxlength="1000" placeholder="Escribe un mensaje…" disabled required></textarea>
+            <button class="button button--primary" id="chat-send" type="submit" disabled>Enviar</button>
+          </form>
+          <p class="chat-footnote">Se muestran hasta 50 mensajes recientes por conversación.</p>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="scripts/pages/main.js"></script>
+  </body>
+</html>

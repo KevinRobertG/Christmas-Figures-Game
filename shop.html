@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a63e43">
+    <meta name="description" content="Canjea tus monedas por cosméticos y mejoras navideñas.">
+    <title>Tienda navideña · Christmas Figures Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Luckiest+Guy&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/inventory.css">
+    <link rel="stylesheet" href="styles/shop.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/cosmetics.css">
+  </head>
+  <body data-page="shop">
+    <main class="collection-page shop-page">
+      <header class="collection-header">
+        <a class="game-brand" href="game.html">
+          <span class="brand-mark">✦</span>
+          <span>Christmas <strong>Figures</strong></span>
+        </a>
+        <nav class="collection-actions" aria-label="Navegación">
+          <a class="button button--secondary" href="inventory.html">Mi colección</a>
+          <a class="button button--secondary" href="game.html">Volver al juego</a>
+        </nav>
+      </header>
+      <section class="collection-intro shop-intro">
+        <p class="eyebrow">Monedas por magia</p>
+        <h1>Tienda navideña</h1>
+        <p>Personaliza tu aventura y prepara algunas sorpresas para la partida.</p>
+        <div class="shop-wallet" aria-label="Saldo de monedas">
+          <img src="assets/items/money.png" alt="">
+          <span>Tu saldo</span>
+          <strong id="shop-balance">0</strong>
+          <span>monedas</span>
+        </div>
+      </section>
+      <section class="shop-section" aria-labelledby="shop-cosmetics-title">
+        <div class="shop-section-heading">
+          <span class="shop-section-icon" aria-hidden="true">✦</span>
+          <div>
+            <h2 id="shop-cosmetics-title">Cosméticos</h2>
+            <p>Diseños decorativos; no cambian la dificultad ni los premios.</p>
+          </div>
+        </div>
+        <div class="shop-grid" id="shop-cosmetics-grid"></div>
+        <button class="button button--secondary shop-classic-button" id="shop-classic" type="button">Usar diseño clásico</button>
+      </section>
+      <section class="shop-section" aria-labelledby="shop-boosts-title">
+        <div class="shop-section-heading">
+          <span class="shop-section-icon shop-section-icon--boost" aria-hidden="true">❄</span>
+          <div>
+            <h2 id="shop-boosts-title">Mejoras de partida</h2>
+            <p>La poción cura al comprarla; el escudo detiene un golpe del Grinch o el elfo.</p>
+          </div>
+        </div>
+        <div class="shop-grid" id="shop-boosts-grid"></div>
+        <p class="shop-inventory-note">Escudos guardados: <strong id="shop-shield-count">0</strong> de 5.</p>
+      </section>
+      <p class="shop-status" id="shop-status" role="status" aria-live="polite"></p>
+      <div class="collection-snow" aria-hidden="true"><span>✧</span><span>❄</span><span>✦</span><span>❄</span></div>
+    </main>
+    <script type="module" src="scripts/pages/main.js"></script>
+  </body>
+</html>

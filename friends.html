@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c32">
+    <meta name="description" content="Gestiona tus amistades y solicitudes en Christmas Figures Game.">
+    <title>Amigos · Christmas Figures Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Luckiest+Guy&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/inventory.css">
+    <link rel="stylesheet" href="styles/social.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/cosmetics.css">
+  </head>
+  <body data-page="friends">
+    <main class="collection-page social-page">
+      <header class="collection-header">
+        <a class="game-brand" href="game.html">
+          <span class="brand-mark">✦</span>
+          <span>Christmas <strong>Figures</strong></span>
+        </a>
+        <nav class="collection-actions" aria-label="Navegación">
+          <a class="button button--secondary" href="agg.html">Buscar jugadores</a>
+          <a class="button button--secondary" href="profile.html">Mi perfil</a>
+          <a class="button button--secondary" href="chat.html">Chat</a>
+          <a class="button button--secondary" href="gift.html">Regalos</a>
+          <a class="button button--secondary" href="pvp.html">PvP</a>
+          <a class="button button--secondary" href="game.html">Volver al juego</a>
+        </nav>
+      </header>
+
+      <section class="collection-intro social-intro">
+        <p class="eyebrow">Juntos en esta aventura</p>
+        <h1>Amigos y solicitudes</h1>
+        <p>Las solicitudes se aceptan antes de que alguien aparezca en tu lista de amigos.</p>
+      </section>
+
+      <div class="social-page-actions">
+        <a class="button button--primary" href="agg.html">Buscar jugadores</a>
+        <button class="button button--secondary" id="friends-refresh" type="button">Actualizar</button>
+      </div>
+      <p class="social-status" id="friends-status" role="status" aria-live="polite"></p>
+
+      <section class="social-panel" aria-labelledby="incoming-title">
+        <div class="social-panel-heading">
+          <span class="social-panel-icon" aria-hidden="true">✉</span>
+          <div><h2 id="incoming-title">Solicitudes recibidas</h2><p>Decide si quieres aceptar o rechazar.</p></div>
+        </div>
+        <div class="social-player-grid" id="friends-incoming" data-friendship-list></div>
+      </section>
+
+      <section class="social-panel" aria-labelledby="outgoing-title">
+        <div class="social-panel-heading">
+          <span class="social-panel-icon" aria-hidden="true">❄</span>
+          <div><h2 id="outgoing-title">Solicitudes enviadas</h2><p>Puedes cancelar una solicitud pendiente.</p></div>
+        </div>
+        <div class="social-player-grid" id="friends-outgoing" data-friendship-list></div>
+      </section>
+
+      <section class="social-panel" aria-labelledby="accepted-title">
+        <div class="social-panel-heading">
+          <span class="social-panel-icon" aria-hidden="true">✦</span>
+          <div><h2 id="accepted-title">Mis amigos</h2><p>Abre un perfil para conocer sus estadísticas.</p></div>
+        </div>
+        <div class="social-player-grid" id="friends-accepted" data-friendship-list></div>
+      </section>
+
+      <div class="collection-snow" aria-hidden="true"><span>✧</span><span>❄</span><span>✦</span><span>❄</span></div>
+    </main>
+    <script type="module" src="scripts/pages/main.js"></script>
+  </body>
+</html>

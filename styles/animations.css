@@ -1,0 +1,160 @@
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes modal-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes float-gently {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+@keyframes drift-snow {
+  from {
+    transform: translate3d(0, -25px, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(180deg);
+  }
+}
+@keyframes reveal-figure {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) rotate(-10deg) scale(.55);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(-5px) rotate(5deg) scale(1.08);
+  }
+  24% {
+    transform: translateY(0) rotate(-2deg) scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(-5px) rotate(2deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) rotate(8deg) scale(.88);
+  }
+}
+@keyframes hand-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-15%, -20%) scale(.5) rotate(-22deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.04) rotate(5deg);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -60%) scale(.9) rotate(-6deg);
+  }
+}
+@keyframes gift-glow {
+  0%, 100% {
+    filter: drop-shadow(0 5px 8px rgba(26,55,43,.13));
+  }
+  50% {
+    filter: drop-shadow(0 6px 12px rgba(201,155,86,.5));
+  }
+}
+@keyframes shimmer {
+  0%, 100% {
+    opacity: .55;
+    transform: scale(.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.13);
+  }
+}
+@keyframes twinkle {
+  0%, 100% {
+    opacity: .35;
+  }
+  50% {
+    opacity: .95;
+  }
+}
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.06);
+  }
+  25% {
+    transform: scale(1);
+  }
+}
+@keyframes gift-appear {
+  from {
+    opacity: 0;
+    transform: scale(.65) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes gift-dismiss {
+  to {
+    opacity: 0;
+    transform: scale(.25) rotate(24deg);
+  }
+}
+@keyframes festive-ambient {
+  from {
+    background-position: 0% 20%, 100% 80%, 0% 0%;
+  }
+  to {
+    background-position: 100% 80%, 0% 20%, 100% 100%;
+  }
+}
+@keyframes divine-aura {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(224, 182, 82, .16);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(224, 182, 82, .38);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c32">
+    <meta name="description" content="Edita tu perfil o conoce a otros jugadores de Christmas Figures Game.">
+    <title>Perfil de jugador · Christmas Figures Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Luckiest+Guy&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/inventory.css">
+    <link rel="stylesheet" href="styles/social.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/cosmetics.css">
+  </head>
+  <body data-page="profile">
+    <main class="collection-page social-page">
+      <header class="collection-header">
+        <a class="game-brand" href="game.html">
+          <span class="brand-mark">✦</span>
+          <span>Christmas <strong>Figures</strong></span>
+        </a>
+        <nav class="collection-actions" aria-label="Navegación">
+          <a class="button button--secondary" href="agg.html">Buscar jugadores</a>
+          <a class="button button--secondary" href="friends.html">Amigos</a>
+          <a class="button button--secondary" href="chat.html">Chat</a>
+          <a class="button button--secondary" href="gift.html">Regalos</a>
+          <a class="button button--secondary" href="pvp.html">PvP</a>
+          <a class="button button--secondary" href="game.html">Volver al juego</a>
+        </nav>
+      </header>
+
+      <section class="collection-intro social-intro">
+        <p class="eyebrow">Tu rincón navideño</p>
+        <h1>Perfil de jugador</h1>
+        <p>Comparte un poco sobre ti y descubre a la comunidad.</p>
+      </section>
+
+      <section class="social-profile-card" aria-labelledby="profile-name-view">
+        <span class="social-avatar social-avatar--large" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M8.5 4.5 12 7l3.5-2.5M8.5 19.5 12 17l3.5 2.5M3.5 11l3.7 1-1 3.7M20.5 13l-3.7-1 1-3.7"/></svg>
+        </span>
+        <div class="social-profile-copy">
+          <h2 id="profile-name-view">Cargando perfil…</h2>
+          <p class="social-profile-uid">UID <code id="profile-uid"></code></p>
+          <p class="social-profile-description" id="profile-description-view"></p>
+          <div class="social-player-stats" id="profile-stats"></div>
+          <div class="social-card-actions" id="profile-friend-actions" hidden></div>
+        </div>
+      </section>
+
+      <form class="social-panel profile-edit-form" id="profile-edit-form" hidden>
+        <div class="social-panel-heading">
+          <span class="social-panel-icon" aria-hidden="true">❄</span>
+          <div>
+            <h2>Personaliza tu perfil</h2>
+            <p>Edita tu nombre y descripción. No se permite modificar perfiles ajenos.</p>
+          </div>
+        </div>
+        <label for="profile-name-input">Nombre de jugador</label>
+        <input id="profile-name-input" name="name" type="text" minlength="2" maxlength="18" autocomplete="nickname" required>
+        <label for="profile-description-input">Descripción</label>
+        <textarea id="profile-description-input" name="description" rows="4" maxlength="280" placeholder="¿Qué te gusta de la Navidad?"></textarea>
+        <small class="profile-character-count"><span id="profile-description-count">0</span> / 280</small>
+        <button class="button button--primary" id="profile-save" type="submit">Guardar perfil</button>
+      </form>
+
+      <p class="social-status" id="profile-status" role="status" aria-live="polite"></p>
+      <div class="collection-snow" aria-hidden="true"><span>✧</span><span>❄</span><span>✦</span><span>❄</span></div>
+    </main>
+    <script type="module" src="scripts/pages/main.js"></script>
+  </body>
+</html>

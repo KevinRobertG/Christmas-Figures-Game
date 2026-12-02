@@ -244,7 +244,7 @@ service cloud.firestore {
         && areAcceptedFriends(resource.data.members[0], resource.data.members[1]);
       allow create: if isAuthenticated()
         && request.resource.data.keys().hasOnly(['members', 'createdAt'])
-        && request.resource.data.keys().hasAll(['members', 'createdAt'])
+        && request.resource.data.keys().hasAll(['members'])
         && request.resource.data.members is list
         && request.resource.data.members.size() == 2
         && request.resource.data.members.hasAny([request.auth.uid])
@@ -255,8 +255,16 @@ service cloud.firestore {
           request.resource.data.members[0],
           request.resource.data.members[1]
         )
-        && request.resource.data.createdAt == request.time;
-      allow update, delete: if false;
+        && (!('createdAt' in request.resource.data)
+          || request.resource.data.createdAt == request.time);
+      allow update: if isAuthenticated()
+        && resource.data.members is list
+        && resource.data.members.size() == 2
+        && resource.data.members.hasAny([request.auth.uid])
+        && areAcceptedFriends(resource.data.members[0], resource.data.members[1])
+        && request.resource.data.members == resource.data.members
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([]);
+      allow delete: if false;
 
       match /messages/{messageId} {
         allow get, list: if isChatMember(chatId);

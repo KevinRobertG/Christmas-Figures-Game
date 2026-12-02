@@ -12,6 +12,7 @@ const MAX_MESSAGES = 50;
 const MAX_GIFTS = 20;
 const MAX_CHALLENGES = 20;
 const ITEM_CONVERSION_REWARD = 100;
+const chatThreads = new Map();
 
 function requireUid(connection, message) {
   if (!connection?.uid) throw new Error(message);
@@ -349,18 +350,36 @@ function chatIdFor(firstUid, secondUid) {
 
 async function ensureChatThread(connection, otherUid) {
   const { firestoreSdk, database, uid } = connection;
+  if (typeof otherUid !== "string" || !otherUid || otherUid === uid) {
+    throw new Error("Selecciona a un amigo válido.");
+  }
   const threadId = chatIdFor(uid, otherUid);
   const threadReference = firestoreSdk.doc(database, "chats", threadId);
-  await firestoreSdk.runTransaction(database, async (transaction) => {
-    const existing = await transaction.get(threadReference);
-    await getAcceptedFriendship(transaction, connection, otherUid);
-    if (existing.exists()) return;
-    transaction.set(threadReference, {
-      members: [uid, otherUid].sort(),
-      createdAt: firestoreSdk.serverTimestamp()
-    });
-  });
-  return { threadId, threadReference };
+  const cacheKey = `${uid}:${threadId}`;
+  let threadPromise = chatThreads.get(cacheKey);
+  if (!threadPromise) {
+    threadPromise = (async () => {
+      const friendship = await firestoreSdk.getDoc(
+        firestoreSdk.doc(database, "friendships", friendshipId(uid, otherUid))
+      );
+      if (!friendship.exists() || friendship.data().status !== "accepted") {
+        throw new Error("Solo puedes chatear con amigos que hayan aceptado tu solicitud.");
+      }
+      await firestoreSdk.setDoc(
+        threadReference,
+        { members: [uid, otherUid].sort() },
+        { merge: true }
+      );
+      return { threadId, threadReference };
+    })();
+    chatThreads.set(cacheKey, threadPromise);
+  }
+  try {
+    return await threadPromise;
+  } catch (error) {
+    if (chatThreads.get(cacheKey) === threadPromise) chatThreads.delete(cacheKey);
+    throw error;
+  }
 }
 
 export async function subscribeChatMessages(otherUid, onUpdate, onError) {

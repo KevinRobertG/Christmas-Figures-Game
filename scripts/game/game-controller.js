@@ -32,12 +32,6 @@ import {
   updatePlayerReport,
   updateSupportRequest
 } from "../firebase/firebase.js";
-import {
-  startPresence,
-  subscribeIncomingFriendRequests,
-  subscribeIncomingGifts,
-  subscribePvpChallenges
-} from "../firebase/social-live.js";
 import { getFirebaseErrorMessage } from "../firebase/firebase-diagnostics.js";
 
 class GameController {
@@ -88,6 +82,7 @@ class GameController {
     setSoundButton(isSoundEnabled());
     createSnowfall(document.getElementById("snow-layer"));
     this.bindEvents();
+    window.addEventListener("pagehide", () => this.cleanupRealtimeListeners(), { once: true });
 
     try {
       const connection = await connectFirebase();
@@ -100,7 +95,9 @@ class GameController {
       updateHud(this.player);
       updateHealthDisplay(this.player.health, GAME.maxHealth);
       this.updateAssistant();
-      this.listenForSocialAlerts();
+      void this.listenForSocialAlerts().catch((error) => {
+        this.reportFirebaseError(error, "No se pudieron cargar las notificaciones sociales.");
+      });
     } catch (error) {
       this.reportFirebaseError(error, "No se pudo cargar tu progreso desde Firestore.");
       return false;
@@ -121,12 +118,18 @@ class GameController {
     } catch (error) {
       this.reportFirebaseError(error, "No se pudo conectar con la clasificación global.");
     }
-    window.addEventListener("pagehide", () => this.cleanupRealtimeListeners(), { once: true });
     window.setTimeout(() => this.loop.start(), 500);
     return true;
   }
 
-  listenForSocialAlerts() {
+  async listenForSocialAlerts() {
+    const {
+      startPresence,
+      subscribeIncomingFriendRequests,
+      subscribeIncomingGifts,
+      subscribePvpChallenges
+    } = await import("../firebase/social-live.js");
+    if (this.realtimeDisposed) return;
     this.presenceCleanup = startPresence();
     this.attachAlertListener(
       subscribeIncomingFriendRequests,

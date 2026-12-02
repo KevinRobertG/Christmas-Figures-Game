@@ -1,23 +1,31 @@
-import { setupUsernameForm } from "../account/username-form.js";
-import { startGame } from "../game/game-controller.js";
-import { setupInventoryPage } from "../ui/inventory.js";
-import { setupShopPage } from "../ui/shop.js";
-import { setupAddFriendsPage } from "../ui/agg.js";
-import { setupFriendsPage } from "../ui/friends.js";
-import { setupProfilePage } from "../ui/profile.js";
-import { setupWelcomePage } from "./welcome.js";
-import { applyPlayerCosmetic } from "../core/appearance.js";
-
 const page = document.body.dataset.page;
-applyPlayerCosmetic();
-if (page === "welcome") setupWelcomePage();
-if (page === "username") setupUsernameForm();
-if (page === "game") startGame();
-if (page === "inventory") setupInventoryPage();
-if (page === "shop") setupShopPage();
-if (page === "profile") setupProfilePage();
-if (page === "add-friends") setupAddFriendsPage();
-if (page === "friends") setupFriendsPage();
-if (page === "gift") void import("../ui/gift.js").then(({ setupGiftPage }) => setupGiftPage());
-if (page === "chat") void import("../ui/chat.js").then(({ setupChatPage }) => setupChatPage());
-if (page === "pvp") void import("../ui/pvp.js").then(({ setupPvpPage }) => setupPvpPage());
+
+const pageLoaders = {
+  welcome: () => import("./welcome.js").then((module) => module.setupWelcomePage),
+  username: () => import("../account/username-form.js").then((module) => module.setupUsernameForm),
+  game: () => import("../game/game-controller.js").then((module) => module.startGame),
+  inventory: () => import("../ui/inventory.js").then((module) => module.setupInventoryPage),
+  shop: () => import("../ui/shop.js").then((module) => module.setupShopPage),
+  profile: () => import("../ui/profile.js").then((module) => module.setupProfilePage),
+  "add-friends": () => import("../ui/agg.js").then((module) => module.setupAddFriendsPage),
+  friends: () => import("../ui/friends.js").then((module) => module.setupFriendsPage),
+  gift: () => import("../ui/gift.js").then((module) => module.setupGiftPage),
+  chat: () => import("../ui/chat.js").then((module) => module.setupChatPage),
+  pvp: () => import("../ui/pvp.js").then((module) => module.setupPvpPage)
+};
+
+async function initializePage() {
+  const loadPage = pageLoaders[page];
+  const [appearance, setupPage] = await Promise.all([
+    import("../core/appearance.js"),
+    loadPage ? loadPage() : Promise.resolve(null)
+  ]);
+  appearance.applyPlayerCosmetic();
+  if (setupPage) setupPage();
+}
+
+void initializePage().catch((error) => {
+  console.error(`No se pudo cargar la página "${page}".`, error);
+  const status = document.querySelector('[role="status"]');
+  if (status) status.textContent = "No se pudo cargar esta pantalla. Recarga la página e inténtalo de nuevo.";
+});

@@ -36,7 +36,7 @@ export function setupInventoryPage() {
       const card = document.createElement("article");
       card.className = `collection-card collection-card--${rarity.className}`;
       card.innerHTML = `
-        <div class="collection-art"><span class="collection-art-glow" aria-hidden="true"></span><img src="${character.image}" alt="${character.name}"></div>
+        <div class="collection-art"><span class="collection-art-glow" aria-hidden="true"></span><img src="${character.image}" alt="${character.name}" loading="lazy" decoding="async"></div>
         <span class="rarity-pill rarity-pill--${rarity.className}">${rarity.label}</span>
         <h2></h2>
         <p></p>`;

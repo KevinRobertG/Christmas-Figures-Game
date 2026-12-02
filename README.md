@@ -14,6 +14,7 @@ Juego web navideño modular en español. Sirve los archivos por HTTP para cargar
 - `scripts/game/`: controlador, reglas locales, ciclo, objetos y controles de la partida.
 - `scripts/leaderboard/`: consulta y orden de la clasificación.
 - `scripts/pages/` y `scripts/ui/`: puntos de entrada y componentes de interfaz.
+- `scripts/pages/main.js` carga de forma dinámica solo el módulo de la página actual; las imágenes de personajes del inventario usan carga diferida del navegador.
 - `scripts/ui/social-view.js`: tarjetas seguras de perfiles y amistades; `profile.js`, `agg.js` y `friends.js` gestionan las tres páginas sociales.
 - `scripts/firebase/social-live.js`: solicitudes sociales, regalos pendientes, chat, presencia y retos PvP en tiempo real.
 - `scripts/ui/gift.js`, `chat.js` y `pvp.js`: interfaces de regalos, chat y duelos.
@@ -38,6 +39,7 @@ El juego ya no usa Firebase Cloud Functions ni requiere desplegarlas. La lógica
 - El chat solo funciona entre amigos aceptados. La conversación muestra hasta 50 mensajes recientes; la presencia se actualiza aproximadamente cada 60 segundos y se considera desconectada tras 2 minutos sin actividad. El indicador de escritura expira automáticamente.
 - Los retos PvP son partidas simultáneas de 60 segundos. Cada jugador elige y bloquea su propia apuesta; el ganador recibe el pozo y, en empate, cada jugador recupera su apuesta. Si una figura del pozo ya no cabe o se duplicó, se convierte en 100 monedas. Si alguien abandona una partida bloqueada, el reto permite cancelar y recuperar las apuestas tras el tiempo de espera.
 - El chat, presencia, notificaciones, regalos y partidas usan Firestore listeners limitados para controlar lecturas. Aun así, cada mensaje, cambio de presencia y actualización de puntuación consume lecturas/escrituras según las cuotas de Firebase.
+- Si Firestore muestra `permission-denied` en chat, publica el archivo completo `firestore.rules` actualizado y confirma que la amistad tenga `status: "accepted"`. Para notificaciones PvP, publica también `firestore.indexes.json`; los cambios locales no se aplican automáticamente a Firebase.
 - **El PvP y los regalos siguen siendo cliente-only por decisión del proyecto:** el navegador puede falsificar el resultado y el saldo propio. No apuestes bienes importantes ni consideres estos saldos resistentes a trampas.
 
 El botón **Eliminar cuenta** pide confirmar de nuevo la contraseña, borra los documentos propios del juego y luego elimina el usuario de Firebase Authentication. La eliminación entre Firestore y Authentication no puede ser atómica desde el navegador: si Firestore se borra y después falla Authentication, la interfaz lo indica y permite volver a intentar eliminar la cuenta. No pongas contraseñas ni claves de servicio en los HTML o scripts: el código del navegador siempre puede inspeccionarse.

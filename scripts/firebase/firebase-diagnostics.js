@@ -23,7 +23,7 @@ const FIREBASE_ERROR_MESSAGES = Object.freeze({
   "shop/shields-full": "Ya tienes el máximo de escudos.",
   "shop/cosmetic-not-owned": "Debes comprar este diseño antes de equiparlo.",
   "permission-denied": "Firestore bloqueó esta operación. Publica las reglas actuales de firestore.rules y confirma que ambos jugadores sean amigos aceptados.",
-  "failed-precondition": "Esta consulta necesita un índice de Firestore. Publica firestore.indexes.json y vuelve a intentarlo.",
+  "failed-precondition": "Esta consulta necesita un índice de Firestore. Revisa que el índice correspondiente esté habilitado en Firestore → Indexes.",
   "unavailable": "Firebase no está disponible. Revisa tu conexión e inténtalo de nuevo.",
   "deadline-exceeded": "Firebase tardó demasiado en responder. Revisa tu conexión e inténtalo de nuevo."
 });

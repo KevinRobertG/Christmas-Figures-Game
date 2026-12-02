@@ -39,6 +39,7 @@ export function setupPvpPage() {
   const challengeForm = document.getElementById("pvp-challenge-form");
   const challengeList = document.getElementById("pvp-challenges");
   const formStatus = document.getElementById("pvp-form-status");
+  const challengeFeedStatus = document.getElementById("pvp-feed-status");
   const stakeKind = document.getElementById("pvp-stake-kind");
   const stakeAmount = document.getElementById("pvp-stake-value");
   const stakeItem = document.getElementById("pvp-stake-item");
@@ -542,12 +543,12 @@ export function setupPvpPage() {
   void subscribePvpChallenges((entries) => {
     challenges = entries;
     renderChallenges();
-  }, (error) => setStatus(formStatus, error, "No se pudieron actualizar los retos."))
+  }, (error) => setStatus(challengeFeedStatus, error, "No se pudieron actualizar los retos."))
     .then((unsubscribe) => {
       if (disposed) unsubscribe();
       else unsubscribeChallenges = unsubscribe;
     })
-    .catch((error) => setStatus(formStatus, error, "No se pudo conectar con los retos."));
+    .catch((error) => setStatus(challengeFeedStatus, error, "No se pudo conectar con los retos."));
 
   const requestedMatch = new URLSearchParams(window.location.search).get("match");
   if (requestedMatch) void openMatch(requestedMatch);

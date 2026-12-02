@@ -32,6 +32,7 @@ export function setupGiftPage() {
   const amountLabel = document.getElementById("gift-amount-label");
   const itemLabel = document.getElementById("gift-item-label");
   const formStatus = document.getElementById("gift-form-status");
+  const feedStatus = document.getElementById("gift-feed-status");
   const submitButton = document.getElementById("gift-submit");
   const receivedList = document.getElementById("gifts-received");
   const sentList = document.getElementById("gifts-sent");
@@ -201,13 +202,13 @@ export function setupGiftPage() {
     renderGiftList(sentList, sent, "sent");
   }, (error) => {
     console.error("No se pudieron actualizar los regalos.", error);
-    formStatus.textContent = getFirebaseErrorMessage(error, "No se pudieron actualizar tus regalos.");
+    feedStatus.textContent = getFirebaseErrorMessage(error, "No se pudieron actualizar tus regalos.");
   }).then((unsubscribe) => {
     if (disposed) unsubscribe();
     else unsubscribeGifts = unsubscribe;
   }).catch((error) => {
     console.error("No se pudo conectar con los regalos.", error);
-    formStatus.textContent = getFirebaseErrorMessage(error, "No se pudo conectar con tus regalos.");
+    feedStatus.textContent = getFirebaseErrorMessage(error, "No se pudo conectar con tus regalos.");
   });
   updateGiftFields();
   window.addEventListener("pagehide", () => {
